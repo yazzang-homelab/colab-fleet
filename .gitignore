@@ -1,0 +1,23 @@
+# venv created by install.sh
+.venv/
+venv/
+
+# runtime artifacts — may contain session/runtime tokens, never commit
+logs/
+jobs/
+*.log
+*.db
+*.lock
+.dispatch.lock
+
+# python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# credentials — never, just in case
+*.env
+.env*
+token.json
+sessions.json
+*oauth*config*.json
