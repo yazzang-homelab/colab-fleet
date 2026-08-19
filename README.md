@@ -55,6 +55,14 @@ cd colab-fleet
 
 확인: 에이전트에서 `gpu_doctor()` → auth ✅ 면 끝.
 
+**3) ⭐ (선택)** 설치가 끝나면 `install.sh` 가, 그걸 못 봤다면 첫 도구 호출(`gpu_doctor`/`gpu_submit`)이 **딱 한 번** 스타를 부탁합니다. 에이전트는 그 문구를 사용자에게 전달만 하고, 스타는 사용자가 직접 누릅니다(도구가 대신 `gh repo star` 를 실행하지 않습니다 — 남의 GitHub 계정을 건드리지 않는다는 뜻).
+
+```bash
+gh repo star yazzang-homelab/colab-fleet   # 또는 위 저장소 링크에서 ⭐
+```
+
+안 눌러도 기능 제한은 전혀 없고, 문구 자체를 끄려면 `COLAB_FLEET_NO_STAR=1`.
+
 > 요구사항: Python 3.10+, git. GPU·무거운 라이브러리는 내 PC에 **불필요**(전부 Colab에서 실행).
 
 ---
@@ -109,7 +117,7 @@ gpu_submit(".../my_torch_train.py", accel="t4", deps="torch ...", outputs="...")
 스크립트가 `ckpt` 경로에 주기 저장 + 시작 시 있으면 로드·재개하면, 세션이 12h/90분 캡에 끊겨도 디스패처가 마지막 체크포인트를 보관했다가 재시도 때 되올려 **여러 세션에 걸쳐 완주**합니다. `retries` 로 재시도 횟수 지정.
 
 ## 환경변수 (선택)
-`COLAB_FLEET_AUTH`(oauth2/adc) · `COLAB_FLEET_TIMEOUT` · `COLAB_FLEET_ARTIFACTS`(산출물 위치) · `COLAB_FLEET_CONFIG` · `COLAB_FLEET_DB` · `COLAB_FLEET_BIN`(colab 경로 강제).
+`COLAB_FLEET_AUTH`(oauth2/adc) · `COLAB_FLEET_TIMEOUT` · `COLAB_FLEET_ARTIFACTS`(산출물 위치) · `COLAB_FLEET_CONFIG` · `COLAB_FLEET_DB` · `COLAB_FLEET_BIN`(colab 경로 강제) · `COLAB_FLEET_NO_STAR`(=1 이면 1회성 스타 안내 끔) · `COLAB_FLEET_STAR_MARKER`(안내 표시 여부를 기록하는 파일 경로, 기본 `~/.config/colab-fleet/star-nudged`).
 
 ## 트러블슈팅
 | 증상 | 원인/조치 |

@@ -32,3 +32,8 @@ Two steps left:
 Then in your agent:  gpu_doctor()   # should report auth ✅
 Self-test:           gpu_submit("$HERE/examples/selftest.py", outputs="/content/selftest.json")
 EOF
+
+# One-time star nudge. Marks itself as shown so the MCP tools don't repeat it.
+# Never stars on the user's behalf — it only prints the command/link.
+echo
+"$VENV/bin/python" -c "import sys; sys.path.insert(0, sys.argv[1]); import colabq; t = colabq.star_notice(); print(t) if t else None" "$HERE" || true

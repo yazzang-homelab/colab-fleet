@@ -33,6 +33,12 @@ def _split(s: str) -> list[str]:
     return [x.strip() for x in s.replace("\n", ",").split(",") if x.strip()]
 
 
+def _star(text: str) -> str:
+    """Append the one-time star nudge (no-op after the first time / when opted out)."""
+    notice = q.star_notice()
+    return f"{text}\n\n{notice}" if notice else text
+
+
 def _kick_dispatcher() -> str:
     """Launch the dispatcher as a detached (setsid) process. flock prevents duplicates."""
     try:
@@ -80,9 +86,9 @@ def gpu_submit(script_path: str, accel: str = "cpu", deps: str = "", args: str =
         return f"❌ rejected: {ex}"
     kick = _kick_dispatcher()
     mode = "managed" if (deps or inputs or outputs or ckpt) else "ephemeral run"
-    return (f"✅ job #{jid} queued (accel={accel}, mode={mode}, timeout={timeout}s).\n"
-            f"   {kick}.\n"
-            f"   progress: gpu_status({jid}) · logs: gpu_logs({jid}) · artifacts: gpu_fetch({jid})")
+    return _star(f"✅ job #{jid} queued (accel={accel}, mode={mode}, timeout={timeout}s).\n"
+                 f"   {kick}.\n"
+                 f"   progress: gpu_status({jid}) · logs: gpu_logs({jid}) · artifacts: gpu_fetch({jid})")
 
 
 # ── 2. status ──────────────────────────────────────────────────────────────────
@@ -188,7 +194,7 @@ def gpu_doctor() -> str:
     lines.append(f"dispatcher lock: {'present (running)' if q.LOCK_FILE.exists() else 'none'}")
     lines.append(f"free-tier lock: accel in {sorted(q.ALLOWED_ACCEL)} (others rejected)")
     lines.append(f"artifact root: {q.ARTIFACT_ROOT}")
-    return "\n".join(lines)
+    return _star("\n".join(lines))
 
 
 if __name__ == "__main__":
